@@ -142,6 +142,17 @@ p { color: var(--ink-soft); text-wrap: pretty; }
 .agenda-item h3 { font-size: clamp(24px, 2.2vw, 30px); }
 .agenda-item .agenda-place { margin-top: 6px; font-size: 16px; }
 .agenda-time { font-size: 16px; color: var(--ink); text-align: right; }
+.agenda-wrap { position: relative; }
+.agenda-list.is-folded { border-bottom-color: transparent; }
+.agenda-item[hidden] { display: none; }
+.agenda-item.is-peek { cursor: pointer; -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / .5), transparent 92%); mask-image: linear-gradient(to bottom, rgb(0 0 0 / .5), transparent 92%); }
+.agenda-item.is-peek:hover { background: none; }
+.agenda-toggle { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; margin: 28px auto 0; padding: 0; border: 1px solid var(--ink); border-radius: 50%; background: var(--paper); color: var(--ink); cursor: pointer; transition: background .3s var(--ease), color .3s var(--ease); }
+.agenda-toggle:hover { background: var(--ink); color: var(--paper); }
+.agenda-toggle[hidden] { display: none; }
+.agenda-toggle svg { transition: transform .4s var(--ease); }
+.agenda-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.agenda-list.is-folded + .agenda-toggle { position: absolute; left: 50%; bottom: 22px; margin: 0; transform: translateX(-50%); box-shadow: 0 6px 18px rgb(59 43 32 / .12); }
 .agenda-empty { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(28px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: center; justify-content: space-between; }
 .agenda-empty p { font-size: 19px; color: var(--ink); max-width: 30em; }
 
@@ -292,6 +303,12 @@ fieldset legend { margin-bottom: 12px; padding: 0; }
 .socials svg { width: 19px; height: 19px; }
 .footer-bottom a { color: var(--on-ink); text-decoration: underline; text-underline-offset: 3px; }
 .footer-bottom a:hover { color: var(--gold); }
+/* "WebWorx Cabbeke": the colours of the WebWorx logo, lightened for the dark footer, glide slowly through the name. */
+.footer-bottom a.credit { background: linear-gradient(90deg, #d9b8ff, #8fc3f5, #ff7aa8, #ff9a85, #d9b8ff) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; font-weight: 600; text-decoration: none; animation: credit-shift 6s linear infinite; }
+.footer-bottom a.credit:hover, .footer-bottom a.credit:focus-visible { animation-duration: 2s; }
+@keyframes credit-shift { to { background-position: 150% 0; } }
+@media (prefers-reduced-motion: reduce) { .footer-bottom a.credit { animation: none; } }
+@media (forced-colors: active) { .footer-bottom a.credit { color: LinkText; -webkit-text-fill-color: LinkText; background: none; } }
 .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; border-top: 1px solid #f7f0e526; padding-block: 22px; font-size: 14px; color: var(--on-ink-soft); }
 
 /* Motion setup: hidden only while GSAP is about to reveal it */
